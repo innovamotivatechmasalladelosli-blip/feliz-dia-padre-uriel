@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Día del Padre, Uriel!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lora', serif;
+            background: linear-gradient(135deg, #1a0a00 0%, #2d1810 25%, #4a2c17 50%, #2d1810 75%, #1a0a00 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f5e6d3;
+        }
+
+        /* Floating particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #d4a574, transparent);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+            opacity: 0;
+        }
+
+        .particle:nth-child(1) { left: 10%; animation-duration: 8s; animation-delay: 0s; }
+        .particle:nth-child(2) { left: 20%; animation-duration: 10s; animation-delay: 1s; }
+        .particle:nth-child(3) { left: 30%; animation-duration: 7s; animation-delay: 2s; }
+        .particle:nth-child(4) { left: 40%; animation-duration: 9s; animation-delay: 0.5s; }
+        .particle:nth-child(5) { left: 50%; animation-duration: 11s; animation-delay: 3s; }
+        .particle:nth-child(6) { left: 60%; animation-duration: 8s; animation-delay: 1.5s; }
+        .particle:nth-child(7) { left: 70%; animation-duration: 10s; animation-delay: 2.5s; }
+        .particle:nth-child(8) { left: 80%; animation-duration: 7s; animation-delay: 0.8s; }
+        .particle:nth-child(9) { left: 90%; animation-duration: 9s; animation-delay: 3.5s; }
+        .particle:nth-child(10) { left: 15%; animation-duration: 12s; animation-delay: 4s; }
+        .particle:nth-child(11) { left: 25%; animation-duration: 8s; animation-delay: 1.2s; }
+        .particle:nth-child(12) { left: 45%; animation-duration: 10s; animation-delay: 2.2s; }
+        .particle:nth-child(13) { left: 55%; animation-duration: 9s; animation-delay: 0.3s; }
+        .particle:nth-child(14) { left: 65%; animation-duration: 11s; animation-delay: 3.8s; }
+        .particle:nth-child(15) { left: 85%; animation-duration: 7s; animation-delay: 1.8s; }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero section with image */
+        .hero {
+            text-align: center;
+            padding-top: 40px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .hero-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid rgba(212, 165, 116, 0.4);
+            border-radius: 20px;
+            animation: borderGlow 3s ease-in-out infinite;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(212, 165, 116, 0.2);
+            animation: imageFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes imageFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes borderGlow {
+            0%, 100% { border-color: rgba(212, 165, 116, 0.4); box-shadow: 0 0 10px rgba(212, 165, 116, 0.1); }
+            50% { border-color: rgba(212, 165, 116, 0.8); box-shadow: 0 0 25px rgba(212, 165, 116, 0.3); }
+        }
+
+        /* Title section */
+        .title-section {
+            text-align: center;
+            margin: 50px 0 40px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d4a574;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            text-shadow: 0 2px 10px rgba(212, 165, 116, 0.3);
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #f5d5a0, #d4a574, #c48b5c, #f5d5a0);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.8s both, shimmer 4s ease-in-out infinite;
+            text-shadow: none;
+            filter: drop-shadow(0 4px 8px rgba(196, 139, 92, 0.3));
+            letter-spacing: 4px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .feliz-dia {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #e8c496;
+            margin-top: 10px;
+            animation: fadeInUp 1s ease-out 1.1s both;
+            text-shadow: 0 2px 10px rgba(232, 196, 150, 0.3);
+        }
+
+        /* Decorative divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px auto;
+            max-width: 400px;
+            animation: fadeIn 1s ease-out 1.4s both;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #d4a574, transparent);
+        }
+
+        .divider-icon {
+            margin: 0 20px;
+            font-size: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Dedications */
+        .dedications {
+            padding: 20px 0 60px;
+        }
+
+        .dedication-card {
+            background: linear-gradient(135deg, rgba(74, 44, 23, 0.6), rgba(45, 24, 16, 0.8));
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 20px;
+            padding: 40px 35px;
+            margin-bottom: 35px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .dedication-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dedication-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.05), transparent);
+            animation: cardShine 5s ease-in-out infinite;
+        }
+
+        @keyframes cardShine {
+            0% { left: -100%; }
+            50% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        .dedication-card:nth-child(1) { transition-delay: 0.2s; }
+        .dedication-card:nth-child(2) { transition-delay: 0.4s; }
+        .dedication-card:nth-child(3) { transition-delay: 0.6s; }
+
+        .dedication-number {
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(212, 165, 116, 0.15);
+            line-height: 1;
+        }
+
+        .dedication-quote {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: rgba(212, 165, 116, 0.3);
+            line-height: 1;
+        }
+
+        .dedication-text {
+            font-family: 'Lora', serif;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #f0dcc8;
+            text-align: center;
+            font-style: italic;
+            padding-top: 15px;
+        }
+
+        .dedication-card:hover {
+            border-color: rgba(212, 165, 116, 0.5);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(212, 165, 116, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 60px;
+            animation: fadeIn 1s ease-out 2s both;
+        }
+
+        .footer-heart {
+            font-size: 3rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.1); }
+            60% { transform: scale(1); }
+        }
+
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d4a574;
+            margin-top: 15px;
+        }
+
+        .footer-year {
+            font-family: 'Lora', serif;
+            font-size: 0.9rem;
+            color: rgba(212, 165, 116, 0.5);
+            margin-top: 10px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .name {
+                font-size: 3.5rem;
+                letter-spacing: 2px;
+            }
+
+            .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .feliz-dia {
+                font-size: 1.7rem;
+            }
+
+            .dedication-card {
+                padding: 30px 25px;
+            }
+
+            .dedication-text {
+                font-size: 1.05rem;
+                line-height: 1.8;
+            }
+
+            .hero-image {
+                max-width: 90%;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .name {
+                font-size: 2.8rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .feliz-dia {
+                font-size: 1.4rem;
+            }
+
+            .dedication-card {
+                padding: 25px 20px;
+                margin-bottom: 25px;
+            }
+
+            .dedication-text {
+                font-size: 1rem;
+            }
+
+            .dedication-number {
+                font-size: 2.5rem;
+            }
+
+            .dedication-quote {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Image -->
+        <section class="hero">
+            <div class="hero-image-wrapper">
+                <img src="https://customer-assets.emergentagent.com/wingman/6599de56-c7a8-469a-a5e8-f06c1f2dc821/attachments/e326d5b710544ef09efd4618048b433c_AISelect_20260627_005503_Photos.jpg" alt="Papá Uriel" class="hero-image">
+            </div>
+        </section>
+
+        <!-- Title -->
+        <section class="title-section">
+            <p class="subtitle">¡Feliz Día del Padre!</p>
+            <h1 class="name">Uriel</h1>
+            <p class="feliz-dia">Con todo nuestro amor y admiración</p>
+        </section>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span class="divider-icon">✦</span>
+        </div>
+
+        <!-- Dedications -->
+        <section class="dedications">
+            <div class="dedication-card">
+                <span class="dedication-number">01</span>
+                <span class="dedication-quote">"</span>
+                <p class="dedication-text">Para el mejor papá del mundo que siempre esta ahi sin importar que y que hace que todo se sienta mejor y simplemente bien.</p>
+            </div>
+
+            <div class="dedication-card">
+                <span class="dedication-number">02</span>
+                <span class="dedication-quote">"</span>
+                <p class="dedication-text">Gracias por ser mi guía mi apoyo y mi mejor ejemplo no hay palabras suficientes para agradecerte todo lo que haces por mí.</p>
+            </div>
+
+            <div class="dedication-card">
+                <span class="dedication-number">03</span>
+                <span class="dedication-quote">"</span>
+                <p class="dedication-text">Papá, tu amor, tu paciencia y tus consejos y tu forma de buscar alguna manera enseñarnos algo valioso han moldeado la persona que soy hoy te admiro y te quiero con todo mi corazón mucho.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-heart">❤️</div>
+            <p class="footer-text">Te queremos mucho, Papá</p>
+            <p class="footer-year">Día del Padre 2025</p>
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observe all dedication cards
+        document.querySelectorAll('.dedication-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add slight parallax to particles on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const particles = document.querySelector('.particles');
+            if (particles) {
+                particles.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
